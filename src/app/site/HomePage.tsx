@@ -5,7 +5,7 @@ export const STEPS: [string, string][] = [
   ["Choose your shop", "Book a vetted laundry shop near you. Only shops that serve your area appear."],
   ["Meet your rider", "A Peg rider collects your clothes. Follow your rider live on the map."],
   ["See the total first", "The shop reviews your clothes at intake. The total appears on your order before you pay."],
-  ["Pay in the app", "Use Mobile Money or card through Paystack. Peg keeps no wallet."],
+  ["Pay in the app", "Pay with services you're already familiar with."],
   ["Get it back", "Give your rider the 4-digit code at hand-over. Laundry? Sorted!"],
 ];
 
