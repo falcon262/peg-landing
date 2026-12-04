@@ -52,7 +52,7 @@ export default function HowItWorksPage() {
         visual={
           <div className="relative flex items-end pb-6">
             <Phone src="/assets/app/welcome.png" alt="The Peg app welcome screen: fresh laundry, delivered to your door" />
-            <div className="absolute -left-6 bottom-0 hidden md:block lg:-left-24">
+            <div className="absolute -left-11 bottom-0 sm:-left-6 lg:-left-24">
               <RouteCard title="Rider on the way" line="Collected, then straight to the shop." />
             </div>
           </div>

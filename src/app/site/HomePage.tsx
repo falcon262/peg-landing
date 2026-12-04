@@ -46,7 +46,7 @@ export default function HomePage() {
           <div className="relative flex items-end gap-4 pb-6">
             <Phone src="/assets/app/feed.png" alt="The Peg app home screen, with vetted laundry shops near you" />
             <Phone src="/assets/app/tracking.png" alt="A Peg order tracked from pickup to the weigh-in" className="mb-10 hidden sm:block" />
-            <div className="absolute -left-6 bottom-0 hidden md:block lg:-left-16">
+            <div className="absolute -left-11 bottom-0 sm:-left-6 lg:-left-16">
               <RouteCard />
             </div>
           </div>
