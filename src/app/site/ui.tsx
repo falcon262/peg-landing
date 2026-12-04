@@ -94,7 +94,7 @@ export function Phone({ src, alt, className = "" }: { src: string; alt: string; 
 /* the signature: the rider travels the road and settles at the door */
 export function RouteCard({ title = "Your rider is on the way", line = "Follow Peg riders live in the app." }: { title?: string; line?: string }) {
   return (
-    <div className="w-[270px] rounded-3xl bg-white p-4 text-ink shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)]" aria-hidden="true">
+    <div className="w-[220px] rounded-3xl bg-white p-3 text-ink sm:w-[270px] sm:p-4 shadow-[0_24px_50px_-24px_rgba(0,0,0,0.45)]" aria-hidden="true">
       <svg viewBox="0 0 240 170" className="h-auto w-full rounded-2xl bg-[#eef0e8]">
         <g stroke="#ffffff" strokeWidth="10" fill="none" strokeLinecap="round">
           <path d="M0 92 H240" />
@@ -111,8 +111,8 @@ export function RouteCard({ title = "Your rider is on the way", line = "Follow P
           <path d="M-5 2 h10 M-2 -4 l3 6 M3 -4 h2" stroke="#fff" strokeWidth="1.8" strokeLinecap="round" fill="none" />
         </g>
       </svg>
-      <p className="mt-3 text-[15px] font-bold">{title}</p>
-      <p className="text-[13px] text-grey">{line}</p>
+      <p className="mt-2.5 text-[14px] font-bold sm:mt-3 sm:text-[15px]">{title}</p>
+      <p className="text-[12px] text-grey sm:text-[13px]">{line}</p>
     </div>
   );
 }
