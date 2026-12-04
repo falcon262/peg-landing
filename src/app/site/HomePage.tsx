@@ -121,7 +121,7 @@ export default function HomePage() {
           }
         >
           <H2>Your payment. No extra wallet.</H2>
-          <p className="text-[17px] leading-7 text-grey">Pay in the app with Mobile Money or card through Paystack. Peg keeps no wallet: your cards and MoMo stay with Paystack.</p>
+          <p className="text-[17px] leading-7 text-grey">Pay in the app with services you're already familiar with: Mobile Money or card, through Paystack. Peg keeps no wallet, so your cards and MoMo stay with Paystack.</p>
           <Facts
             items={[
               ["Methods", "Mobile Money or card"],
