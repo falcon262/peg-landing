@@ -6,6 +6,7 @@ import HomePage from "./site/HomePage";
 import HowItWorksPage from "./site/HowItWorksPage";
 import { PageLayout } from "./site/Layout";
 import PartnerPage from "./site/PartnerPage";
+import RidersPage from "./site/RidersPage";
 import { usePath } from "../lib/routing";
 
 /* Every route renders inside one PageLayout: the same header and footer on every page (DESIGN.md). */
@@ -13,6 +14,7 @@ const ROUTES: Record<string, ComponentType> = {
   "/": HomePage,
   "/how-it-works": HowItWorksPage,
   "/partner": PartnerPage,
+  "/riders": RidersPage,
   "/about": AboutPage,
   "/faq": FaqPage,
   "/fleet": FleetPage,
@@ -35,7 +37,7 @@ export default function Root() {
   }, []);
 
   return (
-    <PageLayout path={path} cta={path === "/partner" ? "apply" : "waitlist"}>
+    <PageLayout path={path} cta={path === "/partner" ? "apply" : path === "/riders" ? "ride" : "waitlist"}>
       <Page />
     </PageLayout>
   );

@@ -11,3 +11,6 @@ export const CONTACT_LOCATION = "Accra, Ghana";
 
 export const CUSTOMER_APP = "Peg";
 export const PARTNER_APP = "Peg Partner";
+
+/* Google Apps Script web app that saves website sign-ups to the Peg sign-ups Google Sheet. Empty: forms open an email instead. */
+export const SIGNUP_URL = (import.meta.env.VITE_SIGNUP_URL as string | undefined) || "";

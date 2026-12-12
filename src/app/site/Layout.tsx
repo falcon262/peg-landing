@@ -8,12 +8,13 @@ import { wrap } from "./ui";
 const NAV: [string, string][] = [
   ["/how-it-works", "How it works"],
   ["/partner", "Peg Partner"],
+  ["/riders", "Ride with Peg"],
   ["/faq", "FAQ"],
   ["/about", "About"],
   ["/fleet", "The Peg trike"],
 ];
 
-type Cta = "waitlist" | "apply";
+type Cta = "waitlist" | "apply" | "ride";
 
 function Header({ path, cta }: { path: string; cta: Cta }) {
   const [open, setOpen] = useState(false);
@@ -24,7 +25,11 @@ function Header({ path, cta }: { path: string; cta: Cta }) {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
   const partner = cta === "apply";
-  const button = partner ? (
+  const button = cta === "ride" ? (
+    <a href="#signup" className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-[15px] font-bold text-white transition-colors hover:bg-black">
+      Sign up to ride
+    </a>
+  ) : partner ? (
     <a href="#apply" className="inline-flex h-11 items-center rounded-xl bg-green px-5 text-[15px] font-bold text-white transition-colors hover:bg-green-deep">
       Apply as a shop
     </a>
@@ -103,6 +108,7 @@ function Footer() {
           <p className="mb-1 font-bold text-white">Peg</p>
           <Link className={link} href="/how-it-works">How it works</Link>
           <Link className={link} href="/partner">Peg Partner</Link>
+          <Link className={link} href="/riders">Ride with Peg</Link>
           <Link className={link} href="/fleet">The Peg trike</Link>
           <Link className={link} href="/about">About</Link>
         </div>
