@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { CONTACT_EMAIL } from "../../config";
+import { CONTACT_EMAIL, SIGNUP_URL } from "../../config";
 import { Link } from "../../lib/routing";
 
 /* Shared parts of the Peg site (DESIGN.md). Every page is built from these. */
@@ -83,10 +83,10 @@ export function SectionHead({ title, intro, light }: { title: ReactNode; intro?:
 }
 
 /* a real Peg app screen in a phone frame */
-export function Phone({ src, alt, className = "" }: { src: string; alt: string; className?: string }) {
+export function Phone({ src, alt, className = "", aspect = "aspect-[402/874]" }: { src: string; alt: string; className?: string; aspect?: string }) {
   return (
     <div className={`w-[230px] shrink-0 rounded-[38px] bg-ink p-[7px] shadow-[0_30px_60px_-28px_rgba(0,0,0,0.55)] ${className}`}>
-      <img src={src} alt={alt} loading="lazy" className="aspect-[402/874] w-full rounded-[31px] object-cover object-top" />
+      <img src={src} alt={alt} loading="lazy" className={`${aspect} w-full rounded-[31px] object-cover object-top`} />
     </div>
   );
 }
@@ -164,59 +164,142 @@ export function Faq({ items }: { items: [string, string][] }) {
   );
 }
 
-/* a form that opens an email to Falcon with the details filled in (there is no form service yet) */
-type Field = { name: string; label: string; type?: string; autoComplete?: string; error: string; wide?: boolean };
-export function MailForm({ fields, subject, button, tone, note }: { fields: Field[]; subject: string; button: string; tone: "ink" | "green"; note: string }) {
+/* a sign-up form that saves to the Peg sign-ups Google Sheet (SIGNUP_URL); without it, it opens an email instead */
+export type SignupField = {
+  name: string;
+  label: string;
+  type?: "text" | "tel" | "email" | "choice";
+  options?: string[];
+  optional?: boolean;
+  hint?: string;
+  autoComplete?: string;
+  error: string;
+  wide?: boolean;
+  /* show this field only when another choice field has this value */
+  showIf?: [string, string];
+};
+export function SignupForm({ sheet, fields, subject, button, tone, note, done }: { sheet: "Riders" | "Partners" | "Waitlist"; fields: SignupField[]; subject: string; button: string; tone: "ink" | "green" | "yellow"; note: ReactNode; done: string }) {
   const [errors, setErrors] = useState<Record<string, boolean>>({});
-  const [sent, setSent] = useState(false);
-  const submit = (event: FormEvent<HTMLFormElement>) => {
+  const [choices, setChoices] = useState<Record<string, string>>({});
+  const [state, setState] = useState<"idle" | "sending" | "done" | "mail" | "failed">("idle");
+  const visible = fields.filter((f) => !f.showIf || choices[f.showIf[0]] === f.showIf[1]);
+
+  const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const data = new FormData(event.currentTarget);
+    const form = event.currentTarget;
+    const data = new FormData(form);
+    const value = (f: SignupField) => (f.type === "choice" ? choices[f.name] || "" : String(data.get(f.name) || "").trim());
     const next: Record<string, boolean> = {};
-    for (const f of fields) {
-      const v = String(data.get(f.name) || "").trim();
-      next[f.name] = f.type === "email" ? !/\S+@\S+\.\S+/.test(v) : v === "";
+    for (const f of visible) {
+      const v = value(f);
+      if (!v) next[f.name] = !f.optional;
+      else if (f.type === "email") next[f.name] = !/\S+@\S+\.\S+/.test(v);
+      else if (f.type === "tel") next[f.name] = v.replace(/\D/g, "").length < 9;
     }
     setErrors(next);
-    const firstBad = fields.find((f) => next[f.name]);
+    const firstBad = visible.find((f) => next[f.name]);
     if (firstBad) {
-      (event.currentTarget.elements.namedItem(firstBad.name) as HTMLInputElement | null)?.focus();
+      document.getElementById(`f-${firstBad.name}`)?.focus();
       return;
     }
-    const body = fields.map((f) => `${f.label}: ${data.get(f.name)}`).join("\n");
-    window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setSent(true);
+    if (String(data.get("website") || "")) return; // filled in by bots only
+
+    if (!SIGNUP_URL) {
+      const body = visible.map((f) => `${f.label}: ${value(f)}`).join("\n");
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      setState("mail");
+      return;
+    }
+    setState("sending");
+    const params = new URLSearchParams({ sheet, page: window.location.pathname });
+    for (const f of visible) params.set(f.label, value(f));
+    try {
+      // Apps Script doesn't send CORS headers, so the reply can't be read; a network error is the only failure we can see.
+      await fetch(SIGNUP_URL, { method: "POST", mode: "no-cors", body: params });
+      setState("done");
+      form.reset();
+      setChoices({});
+    } catch {
+      setState("failed");
+    }
   };
+
+  if (state === "done") {
+    return (
+      <div role="status" className="flex flex-col items-start gap-3">
+        <span className="grid h-12 w-12 place-items-center rounded-full bg-yellow text-[22px] font-extrabold text-ink" aria-hidden="true">✓</span>
+        <p className="text-[22px] font-extrabold">Thank you. You're on the list.</p>
+        <p className="text-[16px] leading-7 text-grey">{done}</p>
+      </div>
+    );
+  }
+
   return (
     <form onSubmit={submit} noValidate className="grid gap-4 sm:grid-cols-2">
-      {fields.map((f) => (
-        <div key={f.name} className={f.wide ? "sm:col-span-2" : ""}>
-          <label htmlFor={`f-${f.name}`} className="mb-2 block text-[14px] font-semibold">
-            {f.label}
-          </label>
-          <input
-            id={`f-${f.name}`}
-            name={f.name}
-            type={f.type || "text"}
-            autoComplete={f.autoComplete}
-            aria-invalid={errors[f.name] || undefined}
-            aria-describedby={errors[f.name] ? `e-${f.name}` : undefined}
-            className={`h-12 w-full rounded-xl border bg-white px-4 text-[16px] outline-none focus:border-ink focus:ring-2 focus:ring-yellow ${errors[f.name] ? "border-2 border-[#b42318]" : "border-[#d4d4d4]"}`}
-          />
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="absolute -left-[9999px] h-0 w-0 opacity-0" />
+      {visible.map((f) => (
+        <div key={f.name} className={f.wide || f.type === "choice" ? "sm:col-span-2" : ""}>
+          {f.type === "choice" ? (
+            <fieldset aria-describedby={errors[f.name] ? `e-${f.name}` : undefined}>
+              <legend className="mb-2 block text-[14px] font-semibold">{f.label}</legend>
+              <div className="flex flex-wrap gap-2">
+                {f.options!.map((o, i) => {
+                  const on = choices[f.name] === o;
+                  return (
+                    <button
+                      key={o}
+                      id={i === 0 ? `f-${f.name}` : undefined}
+                      type="button"
+                      aria-pressed={on}
+                      onClick={() => setChoices((c) => ({ ...c, [f.name]: o }))}
+                      className={`h-11 rounded-full px-4 text-[15px] font-semibold transition-colors ${on ? "bg-ink text-white" : `bg-white text-ink ring-1 hover:ring-ink ${errors[f.name] ? "ring-2 ring-[#b42318]" : "ring-[#d4d4d4]"}`}`}
+                    >
+                      {o}
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
+          ) : (
+            <>
+              <label htmlFor={`f-${f.name}`} className="mb-2 block text-[14px] font-semibold">
+                {f.label}
+                {f.optional ? <span className="font-normal text-grey"> (optional)</span> : null}
+              </label>
+              <input
+                id={`f-${f.name}`}
+                name={f.name}
+                type={f.type || "text"}
+                inputMode={f.type === "tel" ? "tel" : undefined}
+                autoComplete={f.autoComplete}
+                aria-invalid={errors[f.name] || undefined}
+                aria-describedby={errors[f.name] ? `e-${f.name}` : f.hint ? `h-${f.name}` : undefined}
+                className={`h-12 w-full rounded-xl border bg-white px-4 text-[16px] outline-none focus:border-ink focus:ring-2 focus:ring-yellow ${errors[f.name] ? "border-2 border-[#b42318]" : "border-[#d4d4d4]"}`}
+              />
+            </>
+          )}
           {errors[f.name] ? (
             <p id={`e-${f.name}`} className="mt-1.5 text-[14px] text-[#b42318]">
               {f.error}
+            </p>
+          ) : f.hint ? (
+            <p id={`h-${f.name}`} className="mt-1.5 text-[13px] leading-5 text-grey">
+              {f.hint}
             </p>
           ) : null}
         </div>
       ))}
       <div className="sm:col-span-2">
-        <button type="submit" className={`${btnBase} ${tones[tone]}`}>
-          {button}
+        <button type="submit" disabled={state === "sending"} className={`${btnBase} ${tones[tone]} disabled:opacity-60`}>
+          {state === "sending" ? "Sending…" : button}
         </button>
       </div>
       <p className="text-[14px] leading-5 text-grey sm:col-span-2" role="status">
-        {sent ? `Your email app should open with the details filled in. If it does not, write to ${CONTACT_EMAIL}.` : note}
+        {state === "failed"
+          ? `That didn't send. Check your connection and try again, or WhatsApp us on the number below.`
+          : state === "mail"
+            ? `Your email app should open with the details filled in. If it does not, write to ${CONTACT_EMAIL}.`
+            : note}
       </p>
     </form>
   );
@@ -234,15 +317,18 @@ export function WaitlistBand() {
           <p className="text-[18px] leading-7">Join the waitlist and we email you when Peg is in the App Store and Google Play.</p>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.4)] md:p-8 lg:col-span-6 lg:col-start-7">
-          <MailForm
+          <SignupForm
+            sheet="Waitlist"
             subject="Peg waitlist"
             button="Join the waitlist"
             tone="ink"
-            note={`This opens an email to ${CONTACT_EMAIL}. We write once, when the apps are out.`}
+            note={<>We write once, when the apps are out. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
+            done="We'll email you when Peg is ready for you to download."
             fields={[
               { name: "name", label: "Name", autoComplete: "name", error: "Write your name." },
               { name: "neighbourhood", label: "Neighbourhood", autoComplete: "address-level3", error: "Write the part of Accra you live in." },
               { name: "email", label: "Email", type: "email", autoComplete: "email", error: "Write an email address, like name@example.com.", wide: true },
+              { name: "phone", label: "Your phone", type: "choice", options: ["Android", "iPhone"], error: "Choose your phone." },
             ]}
           />
         </div>
@@ -252,10 +338,11 @@ export function WaitlistBand() {
 }
 
 /* the band at the top of every page: yellow for customers, green for partners */
-export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual }: { tone?: "yellow" | "green"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: string; visual: ReactNode }) {
-  const dark = tone === "green";
+export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual }: { tone?: "yellow" | "green" | "ink"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: string; visual: ReactNode }) {
+  const dark = tone !== "yellow";
+  const bg = { yellow: "bg-yellow text-ink", green: "bg-green text-white", ink: "bg-ink text-white" }[tone];
   return (
-    <section className={`${dark ? "bg-green text-white" : "bg-yellow text-ink"} overflow-hidden`}>
+    <section className={`${bg} overflow-hidden`}>
       <div className={`${wrap} grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-6`}>
         <div className="flex flex-col items-start gap-6 lg:col-span-6">
           <Pill tone={dark ? "dark" : "light"}>{pill}</Pill>

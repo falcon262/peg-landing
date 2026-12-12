@@ -1,6 +1,5 @@
-import { CONTACT_EMAIL } from "../../config";
-import { usePageMeta } from "../../lib/routing";
-import { Button, Facts, Faq, H2, Hero, MailForm, Phone, PhonePanel, Section, SectionHead, Split, Steps } from "./ui";
+import { Link, usePageMeta } from "../../lib/routing";
+import { Button, Facts, Faq, H2, Hero, Phone, PhonePanel, Section, SectionHead, Split, SignupForm, Steps } from "./ui";
 
 const BENEFITS: [string, string, string][] = [
   ["/assets/partner/116f6.svg", "Orders from nearby", "Take orders from customers in the areas your shop serves."],
@@ -102,16 +101,21 @@ export default function PartnerPage() {
             </ol>
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.35)] md:p-8 lg:col-span-6 lg:col-start-7">
-            <MailForm
+            <SignupForm
+              sheet="Partners"
               subject="Peg Partner application"
               button="Apply as a shop"
               tone="green"
-              note={`This opens an email to ${CONTACT_EMAIL}. We reply with the next steps in the Peg Partner app.`}
+              note={<>We'll WhatsApp you to arrange a visit and set up your shop in Peg Partner. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
+              done="We'll WhatsApp you soon to arrange a visit and get your counter ready to take Peg orders."
               fields={[
                 { name: "shop", label: "Shop name", autoComplete: "organization", error: "Write your shop's name." },
                 { name: "name", label: "Your name", autoComplete: "name", error: "Write your name." },
-                { name: "area", label: "Areas you serve", error: "Write the neighbourhoods your shop serves." },
-                { name: "email", label: "Email", type: "email", autoComplete: "email", error: "Write an email address, like name@example.com." },
+                { name: "role", label: "You are the", type: "choice", options: ["Owner", "Manager"], error: "Choose owner or manager." },
+                { name: "whatsapp", label: "WhatsApp number", type: "tel", autoComplete: "tel", error: "Write a phone number, like 024 123 4567." },
+                { name: "area", label: "Where is your shop?", autoComplete: "address-level3", error: "Write the area, like East Legon or Osu." },
+                { name: "phone", label: "The phone at your counter", type: "choice", options: ["Android", "iPhone"], error: "Choose the phone your shop will use." },
+                { name: "gmail", label: "Google account on that phone", type: "email", optional: true, showIf: ["phone", "Android"], wide: true, hint: "The Gmail address its Play Store uses. We use it to give you early access to Peg Partner on Google Play.", error: "Write a Gmail address, like name@gmail.com." },
               ]}
             />
           </div>

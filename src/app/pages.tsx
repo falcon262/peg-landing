@@ -229,7 +229,7 @@ export function TermsPage() {
   );
 
   return (
-    <LegalArticle eyebrow="Terms" title="Terms of service" updated="Last updated 20 November 2026">
+    <LegalArticle eyebrow="Terms" title="Terms of service" updated="Last updated 12 December 2026">
       <P>
         These terms cover {CUSTOMER_APP} (for customers), {PARTNER_APP} (for laundry shops) and Peg Rider (for riders),
         operated by {OPERATOR_NAME} in Ghana. By using any of the apps you agree to them.
@@ -354,6 +354,7 @@ export function PrivacyPage() {
           "Payout details for shops and riders (Mobile Money or bank account). Why: only to pay their earnings. Basis: needed to provide the service.",
           "Reviews and ratings. Why: to help customers choose shops and to keep the quality of shops and riders up. Basis: our legitimate interest in a trustworthy service.",
           "Support messages. Why: to answer your question or complaint. Basis: needed to provide the service.",
+          "Sign-ups on this website (the waitlist, shop applications and rider sign-ups: name, WhatsApp number or email, area, shop name or what you ride, your phone type and, if you add it, the Google account on your Android phone). Why: to contact you about Peg, arrange your shop or rider setup, and invite you to test our apps on Google Play. Basis: your consent; ask us to delete it at any time.",
           "Device token for notifications. Why: only to send you updates about your orders, trips and account. Basis: needed to provide the service; you can turn notifications off in your phone's settings.",
         ]}
       />
@@ -370,7 +371,7 @@ export function PrivacyPage() {
           "The rider on your order: your name, phone number and pickup or delivery address. Customers and shops see their rider's name, photo, vehicle and live location during the trip.",
           "Customers: a shop's name, photo, address, prices, opening hours and reviews are shown on its listing.",
           "Paystack, to process Mobile Money and card payments, refunds and saved cards.",
-          "Service providers who run Peg for us: Microsoft Azure (hosting), Google Maps (maps and address search) and Firebase Cloud Messaging (notifications).",
+          "Service providers who run Peg for us: Microsoft Azure (hosting), Google Maps (maps and address search), Firebase Cloud Messaging (notifications) and Google Workspace (where website sign-ups are stored).",
           "Authorities, where Ghanaian law requires it.",
         ]}
       />
