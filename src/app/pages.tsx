@@ -354,7 +354,7 @@ export function PrivacyPage() {
           "Payout details for shops and riders (Mobile Money or bank account). Why: only to pay their earnings. Basis: needed to provide the service.",
           "Reviews and ratings. Why: to help customers choose shops and to keep the quality of shops and riders up. Basis: our legitimate interest in a trustworthy service.",
           "Support messages. Why: to answer your question or complaint. Basis: needed to provide the service.",
-          "Sign-ups on this website (the waitlist, shop applications and rider sign-ups: name, WhatsApp number or email, area, shop name or what you ride, your phone type and, if you add it, the Google account on your Android phone). Why: to contact you about Peg, arrange your shop or rider setup, and invite you to test our apps on Google Play. Basis: your consent; ask us to delete it at any time.",
+          "Sign-ups on this website (the waitlist, shop applications and rider sign-ups: name, WhatsApp number or email, area, shop name or whether and what you ride, and your phone type). Why: to contact you about Peg and arrange your shop or rider setup. Basis: your consent; ask us to delete it at any time.",
           "Device token for notifications. Why: only to send you updates about your orders, trips and account. Basis: needed to provide the service; you can turn notifications off in your phone's settings.",
         ]}
       />

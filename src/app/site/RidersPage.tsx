@@ -88,9 +88,6 @@ export default function RidersPage() {
             <p className="text-[18px] leading-7">
               Leave your details and we'll call or WhatsApp you to meet, set up Peg Rider and get you ready for your first trip.
             </p>
-            <p className="text-[15px] leading-6 text-ink/70">
-              On Android? Add the Google account your Play Store uses, and we'll give you early access to Peg Rider on Google Play.
-            </p>
           </div>
           <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.4)] md:p-8 lg:col-span-6 lg:col-start-7">
             <SignupForm
@@ -104,9 +101,10 @@ export default function RidersPage() {
                 { name: "name", label: "Full name", autoComplete: "name", error: "Write your full name." },
                 { name: "whatsapp", label: "WhatsApp number", type: "tel", autoComplete: "tel", error: "Write a phone number, like 024 123 4567." },
                 { name: "area", label: "Where do you live?", autoComplete: "address-level3", error: "Write the area, like Madina or Spintex.", wide: true },
-                { name: "vehicle", label: "What do you ride?", type: "choice", options: ["Motorbike", "Bicycle", "Car"], error: "Choose what you ride." },
+                { name: "hasRide", label: "Do you already have a ride?", type: "choice", options: ["Yes", "No"], error: "Choose yes or no." },
+                { name: "vehicle", label: "What do you ride?", type: "choice", options: ["Motorbike", "Bicycle", "Car"], showIf: ["hasRide", "Yes"], error: "Choose what you ride." },
+                { name: "canRide", label: "What can you ride?", type: "choice", options: ["Motorbike", "Bicycle", "Car"], showIf: ["hasRide", "No"], error: "Choose what you can ride." },
                 { name: "phone", label: "Your phone", type: "choice", options: ["Android", "iPhone"], error: "Choose your phone." },
-                { name: "gmail", label: "Google account on your phone", type: "email", optional: true, showIf: ["phone", "Android"], wide: true, hint: "The Gmail address your Play Store uses. We use it to give you early access to Peg Rider on Google Play.", error: "Write a Gmail address, like name@gmail.com." },
               ]}
             />
           </div>
