@@ -12,5 +12,7 @@ export const CONTACT_LOCATION = "Accra, Ghana";
 export const CUSTOMER_APP = "Peg";
 export const PARTNER_APP = "Peg Partner";
 
-/* Google Apps Script web app that saves website sign-ups to the Peg sign-ups Google Sheet. Empty: forms open an email instead. */
-export const SIGNUP_URL = (import.meta.env.VITE_SIGNUP_URL as string | undefined) || "";
+/* Google Apps Script web app that saves website sign-ups to the Peg sign-ups Google Sheet. If it is ever empty, forms open an email instead. */
+export const SIGNUP_URL =
+  (import.meta.env.VITE_SIGNUP_URL as string | undefined) ||
+  "https://script.google.com/macros/s/AKfycbx4XST1EZqyJ9GGhfCTo__uXQXv2l6RSJOZuEEaQMbt5rQ2BVFEE4lfmH3JlKwxV_kjfw/exec";
