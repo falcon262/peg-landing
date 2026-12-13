@@ -115,7 +115,6 @@ export default function PartnerPage() {
                 { name: "whatsapp", label: "WhatsApp number", type: "tel", autoComplete: "tel", error: "Write a phone number, like 024 123 4567." },
                 { name: "area", label: "Where is your shop?", autoComplete: "address-level3", error: "Write the area, like East Legon or Osu." },
                 { name: "phone", label: "The phone at your counter", type: "choice", options: ["Android", "iPhone"], error: "Choose the phone your shop will use." },
-                { name: "gmail", label: "Google account on that phone", type: "email", optional: true, showIf: ["phone", "Android"], wide: true, hint: "The Gmail address its Play Store uses. We use it to give you early access to Peg Partner on Google Play.", error: "Write a Gmail address, like name@gmail.com." },
               ]}
             />
           </div>
