@@ -1,5 +1,5 @@
 import { usePageMeta } from "../../lib/routing";
-import { Button, Facts, Faq, H2, Hero, Phone, PhonePanel, RouteCard, Section, SectionHead, Split, Steps, TextLink, WaitlistBand, wrap } from "./ui";
+import { Button, Facts, Faq, H2, Hero, STORE_NOTE, StoreActions, Phone, PhonePanel, RouteCard, Section, SectionHead, Split, Steps, TextLink, WaitlistBand, wrap } from "./ui";
 
 export const STEPS: [string, string][] = [
   ["Choose your shop", "Book a vetted laundry shop near you. Only shops that serve your area appear."],
@@ -30,18 +30,11 @@ export default function HomePage() {
   return (
     <>
       <Hero
-        pill="Coming soon to Accra"
+        pill="Now on the App Store"
         title="Laundry? Sorted!"
         lead="Book a nearby laundry shop. A Peg rider collects your clothes and you pay seamlessly after the shop reviews your clothes."
-        actions={
-          <>
-            <Button href="#waitlist">Join the waitlist</Button>
-            <Button href="/how-it-works" tone="line">
-              See how it works
-            </Button>
-          </>
-        }
-        note="App Store and Google Play: coming soon."
+        actions={<StoreActions />}
+        note={STORE_NOTE}
         visual={
           <div className="relative flex items-end gap-4 pb-6">
             <Phone src="/assets/app/feed.png" alt="The Peg app home screen, with vetted laundry shops near you" />
@@ -159,7 +152,7 @@ export default function HomePage() {
                 ["When do I pay?", "After the shop reviews your clothes and confirms the total. Peg then shows the fee, and you pay it in the app through Paystack with Mobile Money or card."],
                 ["Do I need to know the weight?", "No. The shop reviews your clothes at intake, weighing anything priced by weight, and confirms the total before you pay."],
                 ["Who collects my laundry?", "A Peg rider. The app shows your rider and where they are, and you give them a 4-digit code when your clothes come back."],
-                ["When can I download Peg?", "Peg is coming to the App Store and Google Play. Join the waitlist and we email you when it is out."],
+                ["Where can I download Peg?", "Peg Laundry is on the App Store for iPhone now. The Android app is coming to Google Play soon: join the waitlist below and we email you when it is out."],
               ]}
             />
           </div>
