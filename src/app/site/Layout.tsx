@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "../../config";
+import { APP_STORE_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "../../config";
 import { Link } from "../../lib/routing";
 import { wrap } from "./ui";
 
@@ -35,7 +35,7 @@ function Header({ path, cta }: { path: string; cta: Cta }) {
     </a>
   ) : (
     <a href={path === "/" || path === "/how-it-works" || path === "/about" || path === "/faq" || path === "/fleet" ? "#waitlist" : "/#waitlist"} className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-[15px] font-bold text-white transition-colors hover:bg-black">
-      Join the waitlist
+      Get the app
     </a>
   );
   return (
@@ -102,7 +102,10 @@ function Footer() {
         <div className="flex flex-col gap-4 lg:col-span-4">
           <img src="/assets/client/2aa0f.svg" alt="Peg" className="h-9 w-[60px]" />
           <p className="text-[24px] font-extrabold tracking-[-0.02em]">Laundry? Sorted!</p>
-          <p className="max-w-[34ch] text-[15px] leading-6 text-white/70">Laundry pickup for Accra. Coming soon to the App Store and Google Play.</p>
+          <p className="max-w-[34ch] text-[15px] leading-6 text-white/70">
+            Laundry pickup for Accra. On the{" "}
+            <a href={APP_STORE_URL} className="underline hover:text-white">App Store</a> now, and coming soon to Google Play.
+          </p>
         </div>
         <div className={`${col} lg:col-span-2`}>
           <p className="mb-1 font-bold text-white">Peg</p>

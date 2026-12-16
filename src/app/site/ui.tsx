@@ -1,5 +1,5 @@
 import { useState, type FormEvent, type ReactNode } from "react";
-import { CONTACT_EMAIL, SIGNUP_URL } from "../../config";
+import { CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
 import { Link } from "../../lib/routing";
 
 /* Shared parts of the Peg site (DESIGN.md). Every page is built from these. */
@@ -310,11 +310,12 @@ export function WaitlistBand() {
     <section id="waitlist" aria-labelledby="waitlist-h" className="bg-yellow py-16 md:py-24">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <div className="flex flex-col items-start gap-5 lg:col-span-5">
-          <Pill>Coming soon to Accra</Pill>
+          <Pill>iPhone now, Android soon</Pill>
           <h2 id="waitlist-h" className="text-[34px] font-extrabold leading-[40px] tracking-[-0.03em] md:text-[52px] md:leading-[56px]">
             Your next laundry day? Peg it!
           </h2>
-          <p className="text-[18px] leading-7">Join the waitlist and we email you when Peg is in the App Store and Google Play.</p>
+          <p className="text-[18px] leading-7">Peg Laundry is on the App Store. On Android? Join the waitlist and we email you when it is on Google Play.</p>
+          <Button href={APP_STORE_URL}>Get it on the App Store</Button>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.4)] md:p-8 lg:col-span-6 lg:col-start-7">
           <SignupForm
@@ -322,8 +323,8 @@ export function WaitlistBand() {
             subject="Peg waitlist"
             button="Join the waitlist"
             tone="ink"
-            note={<>We write once, when the apps are out. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
-            done="We'll email you when Peg is ready for you to download."
+            note={<>We write once, when the Android app is out. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
+            done="We'll email you when Peg is on Google Play."
             fields={[
               { name: "name", label: "Name", autoComplete: "name", error: "Write your name." },
               { name: "neighbourhood", label: "Neighbourhood", autoComplete: "address-level3", error: "Write the part of Accra you live in." },
@@ -338,6 +339,19 @@ export function WaitlistBand() {
 }
 
 /* the band at the top of every page: yellow for customers, green for partners */
+/* the customer heroes' buttons: the App Store, and the Android waitlist further down the page */
+export function StoreActions() {
+  return (
+    <>
+      <Button href={APP_STORE_URL}>Get it on the App Store</Button>
+      <Button href="#waitlist" tone="line">
+        Android? Join the waitlist
+      </Button>
+    </>
+  );
+}
+export const STORE_NOTE = "Free on iPhone now. Android is coming soon.";
+
 export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual }: { tone?: "yellow" | "green" | "ink"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: string; visual: ReactNode }) {
   const dark = tone !== "yellow";
   const bg = { yellow: "bg-yellow text-ink", green: "bg-green text-white", ink: "bg-ink text-white" }[tone];
