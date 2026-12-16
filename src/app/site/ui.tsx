@@ -1,4 +1,4 @@
-import { useState, type FormEvent, type ReactNode } from "react";
+import { useId, useState, type FormEvent, type ReactNode } from "react";
 import { CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
 import { Link } from "../../lib/routing";
 
@@ -315,7 +315,10 @@ export function WaitlistBand() {
             Your next laundry day? Peg it!
           </h2>
           <p className="text-[18px] leading-7">Peg Laundry is on the App Store. On Android? Join the waitlist and we email you when it is on Google Play.</p>
-          <Button href={APP_STORE_URL}>Get it on the App Store</Button>
+          <Button href={APP_STORE_URL}>
+            <AppStoreIcon />
+            Get it on the App Store
+          </Button>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.4)] md:p-8 lg:col-span-6 lg:col-start-7">
           <SignupForm
@@ -339,11 +342,31 @@ export function WaitlistBand() {
 }
 
 /* the band at the top of every page: yellow for customers, green for partners */
+/* the App Store icon (blue tile, white "A"), sized for a button */
+export function AppStoreIcon({ className = "h-6 w-6" }: { className?: string }) {
+  const id = useId();
+  return (
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true">
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stopColor="#1ac4fa" />
+          <stop offset="1" stopColor="#1e72f2" />
+        </linearGradient>
+      </defs>
+      <rect width="24" height="24" rx="5.4" fill={`url(#${id})`} />
+      <path d="M7.7 17.6 L13.5 6.8 M16.3 17.6 L10.5 6.8 M6.1 14.5 H17.9" stroke="#fff" strokeWidth="2" strokeLinecap="round" fill="none" />
+    </svg>
+  );
+}
+
 /* the customer heroes' buttons: the App Store, and the Android waitlist further down the page */
 export function StoreActions() {
   return (
     <>
-      <Button href={APP_STORE_URL}>Get it on the App Store</Button>
+      <Button href={APP_STORE_URL}>
+        <AppStoreIcon />
+        Get it on the App Store
+      </Button>
       <Button href="#waitlist" tone="line">
         Android? Join the waitlist
       </Button>
