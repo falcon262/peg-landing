@@ -360,17 +360,13 @@ export function AppStoreIcon({ className = "h-6 w-6" }: { className?: string }) 
   );
 }
 
-/* the Android robot's head, for the Android buttons. The robot is Google's, shared under Creative Commons 3.0
-   Attribution: the downloads page carries the credit line. */
-export function AndroidIcon({ className = "h-6 w-6" }: { className?: string }) {
+/* a phone with an arrow down into it: Peg's own mark for the Android download buttons (until the apps are on Google
+   Play). It takes the button's text colour. */
+export function PhoneDownloadIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true">
-      <path
-        fill="#3ddc84"
-        fillRule="evenodd"
-        d="M2.6 18.6a9.4 9.4 0 0 1 18.8 0zM7.45 14.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM14.25 14.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"
-      />
-      <path d="M7.9 11.2 5.9 7.6M16.1 11.2l2-3.6" stroke="#3ddc84" strokeWidth="1.6" strokeLinecap="round" />
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="6" y="2.75" width="12" height="18.5" rx="3" />
+      <path d="M12 7.25v7.5M8.9 11.65l3.1 3.1 3.1-3.1" />
     </svg>
   );
 }
@@ -384,7 +380,7 @@ export function StoreActions() {
         Get it on the App Store
       </Button>
       <Button href={DOWNLOADS_PAGE} tone="line">
-        <AndroidIcon />
+        <PhoneDownloadIcon />
         Get it for Android
       </Button>
     </>
@@ -392,12 +388,25 @@ export function StoreActions() {
 }
 export const STORE_NOTE = "Free on iPhone and Android.";
 
-export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual }: { tone?: "yellow" | "green" | "ink"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: ReactNode; visual: ReactNode }) {
+/* A hero photo: two JPEGs, `${src}-1800.jpg` and `${src}-900.jpg`. On a wide screen it fills the right of the band and
+   fades into the band's colour; on a phone it is a band behind the visual, under the words. position is a CSS
+   object-position for each, so the photo's subject shows beside the phones; align "start" moves the visual to the left
+   of its column on a wide screen, to leave the right of the photo clear. */
+export type HeroPhoto = { src: string; position?: string; phonePosition?: string; align?: "start" };
+
+export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual, photo }: { tone?: "yellow" | "green" | "ink"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: ReactNode; visual: ReactNode; photo?: HeroPhoto }) {
   const dark = tone !== "yellow";
   const bg = { yellow: "bg-yellow text-ink", green: "bg-green text-white", ink: "bg-ink text-white" }[tone];
+  const fade = { yellow: "from-yellow to-yellow/0", green: "from-green to-green/0", ink: "from-ink to-ink/0" }[tone];
   return (
-    <section className={`${bg} overflow-hidden`}>
-      <div className={`${wrap} grid items-center gap-12 py-14 md:py-20 lg:grid-cols-12 lg:gap-6`}>
+    <section className={`${bg} relative overflow-hidden`}>
+      {photo ? (
+        <div className="absolute inset-y-0 right-0 hidden w-[60%] lg:block" aria-hidden="true">
+          <img src={`${photo.src}-1800.jpg`} alt="" className="h-full w-full object-cover" style={{ objectPosition: photo.position ?? "75% 50%" }} />
+          <div className={`absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r ${fade}`} />
+        </div>
+      ) : null}
+      <div className={`${wrap} relative grid items-center lg:grid-cols-12 lg:gap-6 ${photo ? "gap-10 pt-14 md:pt-20 lg:min-h-[700px] lg:py-20" : "gap-12 py-14 md:py-20"}`}>
         <div className="flex flex-col items-start gap-6 lg:col-span-6">
           <Pill tone={dark ? "dark" : "light"}>{pill}</Pill>
           <h1 className="text-[44px] font-extrabold leading-[48px] tracking-[-0.035em] md:text-[76px] md:leading-[80px]">{title}</h1>
@@ -405,7 +414,21 @@ export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual
           <div className="flex flex-wrap gap-3">{actions}</div>
           {note ? <p className={`max-w-[56ch] text-[14px] leading-5 ${dark ? "text-white/75" : "text-ink/70"}`}>{note}</p> : null}
         </div>
-        <div className="relative flex justify-center lg:col-span-6">{visual}</div>
+        {photo ? (
+          <div className={`relative -mx-5 flex justify-center px-5 pt-12 md:-mx-10 md:pt-16 lg:col-span-6 lg:mx-0 lg:px-0 lg:pt-0 ${photo.align === "start" ? "lg:justify-start" : ""}`}>
+            <img
+              src={`${photo.src}-900.jpg`}
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 h-full w-full object-cover lg:hidden"
+              style={{ objectPosition: photo.phonePosition ?? photo.position ?? "75% 50%" }}
+            />
+            <div className={`absolute inset-x-0 top-0 h-24 bg-gradient-to-b lg:hidden ${fade}`} aria-hidden="true" />
+            <div className="relative">{visual}</div>
+          </div>
+        ) : (
+          <div className="relative flex justify-center lg:col-span-6">{visual}</div>
+        )}
       </div>
     </section>
   );

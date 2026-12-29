@@ -53,7 +53,7 @@ No uppercase eyebrows. A short pill label ("Coming soon to Accra") is the only l
 - **FAQ:** an accordion grouped by topic.
 - **Waitlist band:** yellow, with the form on a white card: name, neighbourhood and email. It opens an email to Peg support.
 - **Footer:** ink. The logo, "Laundry? Sorted!" (the tagline, written exactly so), the page links, contact details, legal links, and "Operated by Falcon Digital Solutions".
-- **Downloads page (`/downloads`):** a yellow hero whose right side is a photo fading into the yellow, with an Android phone behind an iPhone, each showing a real Peg screen and tagged with its platform; the hero's two buttons get Peg Laundry. Then one white card per app (icon, who it is for, one line, a Download for Android button with the Android robot in that app's colour, and a Get it on the App Store button), then the three Android install steps (`#install`) and the trademark and Android robot credit lines. Buttons for Android carry the Android robot (`AndroidIcon`), never a plain download arrow.
+- **Downloads page (`/downloads`):** a yellow hero whose right side is a photo fading into the yellow, with an Android phone behind an iPhone, each showing a real Peg screen and tagged with its platform; the hero's two buttons get Peg Laundry. Then one white card per app (icon, who it is for, one line, a Download for Android button with the phone-and-arrow icon in that app's colour, and a Get it on the App Store button), then the three Android install steps (`#install`) and the trademark notes. Buttons for Android carry Peg's phone-and-arrow icon (`PhoneDownloadIcon`), not a plain download arrow and not Google's Android robot.
 - **Legal pages:** a page header band plus one 720px column of text.
 
 ## Motion

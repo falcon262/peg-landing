@@ -1,5 +1,6 @@
+import { DOWNLOADS_PAGE } from "../../config";
 import { usePageMeta } from "../../lib/routing";
-import { Button, STORE_NOTE, StoreActions, Facts, H2, Hero, Phone, PhonePanel, RouteCard, Section, SectionHead, Split, WaitlistBand } from "./ui";
+import { Button, STORE_NOTE, Facts, H2, Hero, Phone, PhonePanel, RouteCard, Section, SectionHead, Split, WaitlistBand } from "./ui";
 
 const STEPS: { title: string; text: string; facts: [string, string][]; src: string; alt: string }[] = [
   {
@@ -47,8 +48,9 @@ export default function HowItWorksPage() {
         pill="How it works"
         title="A little tap. A clear plan."
         lead="Five steps from your laundry pile to the hand-over. Here is how Peg connects you, your shop and your rider."
-        actions={<StoreActions />}
+        actions={<Button href={DOWNLOADS_PAGE}>Get it on your phone</Button>}
         note={STORE_NOTE}
+        photo={{ src: "/assets/photos/hero-how-it-works", position: "50% 50%", phonePosition: "72% 50%" }}
         visual={
           <div className="relative flex items-end pb-6">
             <Phone src="/assets/app/welcome.png" alt="The Peg app welcome screen: fresh laundry, delivered to your door" />

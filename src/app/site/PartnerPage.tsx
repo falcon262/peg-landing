@@ -1,4 +1,3 @@
-import { PARTNER_APP_STORE_URL } from "../../config";
 import { Link, usePageMeta } from "../../lib/routing";
 import { Button, Facts, Faq, H2, Hero, Phone, PhonePanel, Section, SectionHead, Split, SignupForm, Steps } from "./ui";
 
@@ -21,17 +20,17 @@ export default function PartnerPage() {
         title="Good laundry deserves good company."
         lead="Take nearby orders, request a Peg rider and keep your shop's work in one app. Apply to become a Peg Partner in Accra."
         actions={
-          <Button href="#apply" tone="white">
-            Apply as a shop
-          </Button>
-        }
-        note={
           <>
-            Shop applications are reviewed by Falcon Digital Solutions. Approved? Get Peg Partner on the{" "}
-            <a href={PARTNER_APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
-            <Link href="/downloads#partner" className="underline hover:text-white">for Android</Link>.
+            <Button href="#apply" tone="white">
+              Apply as a shop
+            </Button>
+            <Button href="/downloads#partner" tone="line-light">
+              Get the app
+            </Button>
           </>
         }
+        note="Shop applications are reviewed by Falcon Digital Solutions. Peg Partner is free on iPhone and Android."
+        photo={{ src: "/assets/photos/hero-partner", position: "35% 50%", phonePosition: "80% 50%", align: "start" }}
         visual={
           <div className="flex items-end gap-4 pb-2">
             <Phone src="/assets/app/partner-dashboard.png" alt="The Peg Partner dashboard: pending, active and completed orders and earnings" />
