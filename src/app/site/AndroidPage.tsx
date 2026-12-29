@@ -30,7 +30,6 @@ export default function AndroidPage() {
                   <DownloadIcon />
                   Download for Android
                 </Button>
-                <p className="text-[14px] leading-5 text-grey">{app.size}</p>
                 <a href={app.ios} className="text-[14px] font-semibold underline decoration-ink/25 underline-offset-4 hover:decoration-ink">
                   On iPhone? Get it on the App Store
                 </a>
