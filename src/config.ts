@@ -19,7 +19,7 @@ export const RIDER_APP_STORE_URL = "https://apps.apple.com/gh/app/peg-rider/id68
 
 /* Android, until the apps are on Google Play: each app is a download from this site. The files are Google Play's own
    signed copies ("Signed, universal APK" in Play Console), kept in the Cloudflare R2 bucket peg-downloads and served
-   from download.justpegit.online. For a new version, upload it over the same file name and change version and size here.
+   from download.justpegit.online. For a new version, upload it over the same file name and change version (a record only; the page doesn't show it) and size here.
    Before uploading the bundle to Play, turn off Protected with Play > Automatic protection > Installer check for that
    app: with it on, Play adds a check that tells anyone who installed from this site to get the app from Google Play. */
 export const ANDROID_PAGE = "/android";
