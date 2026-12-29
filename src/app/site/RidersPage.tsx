@@ -1,3 +1,4 @@
+import { RIDER_APP_STORE_URL } from "../../config";
 import { Link, usePageMeta } from "../../lib/routing";
 import { Button, Faq, Facts, H2, Hero, Phone, PhonePanel, Section, SectionHead, SignupForm, Split, Steps } from "./ui";
 
@@ -26,7 +27,13 @@ export default function RidersPage() {
             Sign up to ride
           </Button>
         }
-        note="Motorbike, bicycle or car. Riders are approved by Falcon Digital Solutions."
+        note={
+          <>
+            Motorbike, bicycle or car. Riders are approved by Falcon Digital Solutions. Approved? Get Peg Rider on the{" "}
+            <a href={RIDER_APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
+            <Link href="/android#rider" className="underline hover:text-white">for Android</Link>.
+          </>
+        }
         visual={
           <div className="flex items-end gap-4 pb-2">
             <Phone src="/assets/app/rider-home.png" alt="Peg Rider home: the next pickup, trips today and earnings today" aspect={RIDER_SCREEN} />

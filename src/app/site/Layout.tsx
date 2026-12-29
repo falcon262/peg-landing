@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { APP_STORE_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "../../config";
+import { ANDROID_PAGE, APP_STORE_URL, CONTACT_EMAIL, CONTACT_PHONE, CONTACT_PHONE_TEL } from "../../config";
 import { Link } from "../../lib/routing";
 import { wrap } from "./ui";
 
@@ -103,8 +103,9 @@ function Footer() {
           <img src="/assets/client/2aa0f.svg" alt="Peg" className="h-9 w-[60px]" />
           <p className="text-[24px] font-extrabold tracking-[-0.02em]">Laundry? Sorted!</p>
           <p className="max-w-[34ch] text-[15px] leading-6 text-white/70">
-            Laundry pickup for Accra. On the{" "}
-            <a href={APP_STORE_URL} className="underline hover:text-white">App Store</a> now, and coming soon to Google Play.
+            Laundry pickup for Accra. Get it on the{" "}
+            <a href={APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
+            <Link href={ANDROID_PAGE} className="underline hover:text-white">for Android</Link>.
           </p>
         </div>
         <div className={`${col} lg:col-span-2`}>
@@ -113,6 +114,7 @@ function Footer() {
           <Link className={link} href="/partner">Peg Partner</Link>
           <Link className={link} href="/riders">Ride with Peg</Link>
           <Link className={link} href="/fleet">The Peg trike</Link>
+          <Link className={link} href={ANDROID_PAGE}>Peg on Android</Link>
           <Link className={link} href="/about">About</Link>
         </div>
         <div className={`${col} lg:col-span-2`}>
