@@ -1,4 +1,3 @@
-import { RIDER_APP_STORE_URL } from "../../config";
 import { Link, usePageMeta } from "../../lib/routing";
 import { Button, Faq, Facts, H2, Hero, Phone, PhonePanel, Section, SectionHead, SignupForm, Split, Steps } from "./ui";
 
@@ -23,17 +22,17 @@ export default function RidersPage() {
         title="Ride with Peg. Get paid for every trip."
         lead="Collect laundry from customers near you, take it to the shop and bring it back clean. Sign up and we'll call you to get started."
         actions={
-          <Button href="#signup" tone="yellow">
-            Sign up to ride
-          </Button>
-        }
-        note={
           <>
-            Motorbike, bicycle or car. Riders are approved by Falcon Digital Solutions. Approved? Get Peg Rider on the{" "}
-            <a href={RIDER_APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
-            <Link href="/downloads#rider" className="underline hover:text-white">for Android</Link>.
+            <Button href="#signup" tone="yellow">
+              Sign up to ride
+            </Button>
+            <Button href="/downloads#rider" tone="line-light">
+              Get the app
+            </Button>
           </>
         }
+        note="Motorbike, bicycle or car. Riders are approved by Falcon Digital Solutions. Peg Rider is free on iPhone and Android."
+        photo={{ src: "/assets/photos/hero-rider", position: "54% 50%", phonePosition: "80% 50%", align: "start" }}
         visual={
           <div className="flex items-end gap-4 pb-2">
             <Phone src="/assets/app/rider-home.png" alt="Peg Rider home: the next pickup, trips today and earnings today" aspect={RIDER_SCREEN} />

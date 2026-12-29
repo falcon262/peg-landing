@@ -34,9 +34,9 @@ function Header({ path, cta }: { path: string; cta: Cta }) {
       Apply as a shop
     </a>
   ) : (
-    <a href={path === "/" || path === "/how-it-works" || path === "/about" || path === "/faq" || path === "/fleet" ? "#waitlist" : "/#waitlist"} className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-[15px] font-bold text-white transition-colors hover:bg-black">
+    <Link href={DOWNLOADS_PAGE} className="inline-flex h-11 items-center rounded-xl bg-ink px-5 text-[15px] font-bold text-white transition-colors hover:bg-black">
       Get the app
-    </a>
+    </Link>
   );
   return (
     <>

@@ -1,10 +1,9 @@
 import type { ReactNode } from "react";
 import { APP_STORE_URL, PEG_APPS } from "../../config";
 import { usePageMeta } from "../../lib/routing";
-import { AndroidIcon, AppStoreIcon, Button, Pill, Section, SectionHead, Steps, wrap } from "./ui";
+import { AppStoreIcon, PhoneDownloadIcon, Button, Hero, Section, SectionHead, Steps } from "./ui";
 
 const laundry = PEG_APPS[0];
-const PHOTO = "/assets/photos/downloads-porch";
 
 /* /downloads: every Peg app, on the App Store and (until the apps are on Google Play) as an Android download from this
    site. The old /android link redirects here. Each card has an id (#laundry, #partner, #rider) so the partner and rider
@@ -16,51 +15,33 @@ export default function DownloadsPage() {
   );
   return (
     <>
-      <section className="relative overflow-hidden bg-yellow text-ink">
-        {/* on a wide screen the photo fills the right side of the band and fades into the yellow */}
-        <div className="absolute inset-y-0 right-0 hidden w-[60%] lg:block" aria-hidden="true">
-          <img src={`${PHOTO}-1800.jpg`} alt="" className="h-full w-full object-cover object-[78%_50%]" />
-          <div className="absolute inset-y-0 left-0 w-[45%] bg-gradient-to-r from-yellow to-yellow/0" />
-        </div>
-
-        <div className={`${wrap} relative grid items-center gap-10 pt-14 md:pt-20 lg:min-h-[700px] lg:grid-cols-12 lg:gap-6 lg:py-20`}>
-          <div className="flex flex-col items-start gap-6 lg:col-span-6">
-            <Pill>Downloads</Pill>
-            <h1 className="text-[44px] font-extrabold leading-[48px] tracking-[-0.035em] md:text-[76px] md:leading-[80px]">Get Peg on your phone.</h1>
-            <p className="max-w-[34ch] text-[18px] leading-7 md:text-[20px] md:leading-[31px]">
-              Peg is free on iPhone and Android. Until it is on Google Play, Android phones download it from this page.
-            </p>
-            <div className="flex flex-wrap gap-3">
-              <Button href={laundry.apk}>
-                <AndroidIcon />
-                Download for Android
-              </Button>
-              <Button href={APP_STORE_URL} tone="line">
-                <AppStoreIcon />
-                Get it on the App Store
-              </Button>
-            </div>
-            <p className="max-w-[48ch] text-[14px] leading-5 text-ink/70">
-              These get Peg Laundry, the app for customers. Run a laundry or ride with Peg?{" "}
-              <a href="#partner" className="underline hover:text-ink">Peg Partner</a> and{" "}
-              <a href="#rider" className="underline hover:text-ink">Peg Rider</a> are below, with{" "}
-              <a href="#install" className="underline hover:text-ink">how to install on Android</a>.
-            </p>
-          </div>
-
-          {/* on a phone the photo is a band under the words, with the two phones rising out of the bottom of the yellow */}
-          <div className="relative -mx-5 flex justify-center px-5 pt-12 md:-mx-10 md:pt-16 lg:col-span-6 lg:mx-0 lg:px-0 lg:pt-0">
-            <img
-              src={`${PHOTO}-900.jpg`}
-              alt=""
-              aria-hidden="true"
-              className="absolute inset-0 h-full w-full object-cover object-[82%_60%] lg:hidden"
-            />
-            <div className="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-yellow to-yellow/0 lg:hidden" aria-hidden="true" />
-            <Devices />
-          </div>
-        </div>
-      </section>
+      <Hero
+        pill="Downloads"
+        title="Get Peg on your phone."
+        lead="Peg is free on iPhone and Android. Until it is on Google Play, Android phones download it from this page."
+        actions={
+          <>
+            <Button href={laundry.apk}>
+              <PhoneDownloadIcon />
+              Download for Android
+            </Button>
+            <Button href={APP_STORE_URL} tone="line">
+              <AppStoreIcon />
+              Get it on the App Store
+            </Button>
+          </>
+        }
+        note={
+          <>
+            These get Peg Laundry, the app for customers. Run a laundry or ride with Peg?{" "}
+            <a href="#partner" className="underline hover:text-ink">Peg Partner</a> and{" "}
+            <a href="#rider" className="underline hover:text-ink">Peg Rider</a> are below, with{" "}
+            <a href="#install" className="underline hover:text-ink">how to install on Android</a>.
+          </>
+        }
+        photo={{ src: "/assets/photos/downloads-porch", position: "78% 50%", phonePosition: "82% 60%" }}
+        visual={<Devices />}
+      />
 
       <Section>
         <div className="grid gap-5 md:grid-cols-3">
@@ -72,7 +53,7 @@ export default function DownloadsPage() {
               <p className="mt-2 text-[15px] leading-6 text-grey">{app.what}</p>
               <div className="mt-auto flex flex-col items-stretch gap-3 pt-7 sm:items-start">
                 <Button href={app.apk} tone={app.tone}>
-                  <AndroidIcon />
+                  <PhoneDownloadIcon />
                   Download for Android
                 </Button>
                 <Button href={app.ios} tone="line">
@@ -101,7 +82,7 @@ export default function DownloadsPage() {
           These files come from Peg's Google Play account and are signed by Google Play. When a new version is out, download it from this page again and install it over the one you have. Your account stays as it is.
         </p>
         <p className="mt-6 max-w-[80ch] text-[12px] leading-5 text-grey/80">
-          The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Apple and App Store are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.
+          Apple and App Store are trademarks of Apple Inc. Google Play and Android are trademarks of Google LLC.
         </p>
       </Section>
     </>
@@ -115,7 +96,7 @@ function Devices() {
       <div className="relative z-0 -mr-8 mb-10 sm:-mr-10 sm:mb-14">
         <AndroidPhone src="/assets/app/android-rider-welcome.png" alt="Peg Rider on an Android phone: Ride with Peg. Get paid every trip." />
         <PlatformTag className="-left-3 top-10 sm:-left-6">
-          <AndroidIcon className="h-5 w-5" />
+          <PhoneDownloadIcon className="h-5 w-5 text-green" />
           Android
         </PlatformTag>
       </div>
