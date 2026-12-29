@@ -31,7 +31,7 @@ export default function RidersPage() {
           <>
             Motorbike, bicycle or car. Riders are approved by Falcon Digital Solutions. Approved? Get Peg Rider on the{" "}
             <a href={RIDER_APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
-            <Link href="/android#rider" className="underline hover:text-white">for Android</Link>.
+            <Link href="/downloads#rider" className="underline hover:text-white">for Android</Link>.
           </>
         }
         visual={

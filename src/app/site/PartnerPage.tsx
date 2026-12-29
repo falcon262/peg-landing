@@ -29,7 +29,7 @@ export default function PartnerPage() {
           <>
             Shop applications are reviewed by Falcon Digital Solutions. Approved? Get Peg Partner on the{" "}
             <a href={PARTNER_APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
-            <Link href="/android#partner" className="underline hover:text-white">for Android</Link>.
+            <Link href="/downloads#partner" className="underline hover:text-white">for Android</Link>.
           </>
         }
         visual={
