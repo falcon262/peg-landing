@@ -14,6 +14,51 @@ export const CUSTOMER_APP = "Peg";
 /* Peg Laundry on the App Store. Keep the /gh/ part: the app is only in Ghana's store, so the link without it is a 404. */
 export const APP_STORE_URL = "https://apps.apple.com/gh/app/peg-laundry/id6837696162";
 export const PARTNER_APP = "Peg Partner";
+export const PARTNER_APP_STORE_URL = "https://apps.apple.com/gh/app/peg-partner/id6837696575";
+export const RIDER_APP_STORE_URL = "https://apps.apple.com/gh/app/peg-rider/id6837696987";
+
+/* Android, until the apps are on Google Play: each app is a download from this site. The files are Google Play's own
+   signed copies ("Signed, universal APK" in Play Console), kept in the Cloudflare R2 bucket peg-downloads and served
+   from download.justpegit.online. For a new version, upload it over the same file name and change version and size here. */
+export const ANDROID_PAGE = "/android";
+export const ANDROID_APPS = [
+  {
+    id: "laundry",
+    name: "Peg Laundry",
+    who: "For customers",
+    what: "Book a pickup, pay when the shop has weighed your clothes, and follow them back to your door.",
+    version: "1.1.1",
+    size: "63 MB",
+    apk: "https://download.justpegit.online/peg-laundry.apk",
+    ios: APP_STORE_URL,
+    icon: "/assets/app/icon-laundry.png",
+    tone: "ink",
+  },
+  {
+    id: "partner",
+    name: "Peg Partner",
+    who: "For laundry shops",
+    what: "Take nearby orders, request a rider, confirm the weight and see your earnings.",
+    version: "1.1.1",
+    size: "62 MB",
+    apk: "https://download.justpegit.online/peg-partner.apk",
+    ios: PARTNER_APP_STORE_URL,
+    icon: "/assets/app/icon-partner.png",
+    tone: "green",
+  },
+  {
+    id: "rider",
+    name: "Peg Rider",
+    who: "For riders",
+    what: "Go online, take trips near you and get paid for each one to your Mobile Money.",
+    version: "1.1.0",
+    size: "60 MB",
+    apk: "https://download.justpegit.online/peg-rider.apk",
+    ios: RIDER_APP_STORE_URL,
+    icon: "/assets/app/icon-rider.png",
+    tone: "ink",
+  },
+] as const;
 
 /* Google Apps Script web app that saves website sign-ups to the Peg sign-ups Google Sheet. If it is ever empty, forms open an email instead. */
 export const SIGNUP_URL =

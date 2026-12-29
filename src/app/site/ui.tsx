@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
+import { ANDROID_PAGE, CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
 import { Link } from "../../lib/routing";
 
 /* Shared parts of the Peg site (DESIGN.md). Every page is built from these. */
@@ -310,23 +310,24 @@ export function WaitlistBand() {
     <section id="waitlist" aria-labelledby="waitlist-h" className="bg-yellow py-16 md:py-24">
       <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
         <div className="flex flex-col items-start gap-5 lg:col-span-5">
-          <Pill>iPhone now, Android soon</Pill>
+          <Pill>On iPhone and Android</Pill>
           <h2 id="waitlist-h" className="text-[34px] font-extrabold leading-[40px] tracking-[-0.03em] md:text-[52px] md:leading-[56px]">
             Your next laundry day? Peg it!
           </h2>
-          <p className="text-[18px] leading-7">Peg Laundry is on the App Store. On Android? Join the waitlist and we email you when it is on Google Play.</p>
-          <Button href={APP_STORE_URL}>
-            <AppStoreIcon />
-            Get it on the App Store
-          </Button>
+          <p className="text-[18px] leading-7">
+            Peg Laundry is on the App Store, and Android phones can download it from this site. Waiting for Google Play? Join the list and we email you when it is there.
+          </p>
+          <div className="flex flex-wrap gap-3">
+            <StoreActions />
+          </div>
         </div>
         <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.4)] md:p-8 lg:col-span-6 lg:col-start-7">
           <SignupForm
             sheet="Waitlist"
             subject="Peg waitlist"
-            button="Join the waitlist"
+            button="Join the list"
             tone="ink"
-            note={<>We write once, when the Android app is out. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
+            note={<>We write once, when Peg is on Google Play. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
             done="We'll email you when Peg is on Google Play."
             fields={[
               { name: "name", label: "Name", autoComplete: "name", error: "Write your name." },
@@ -359,7 +360,16 @@ export function AppStoreIcon({ className = "h-6 w-6" }: { className?: string }) 
   );
 }
 
-/* the customer heroes' buttons: the App Store, and the Android waitlist further down the page */
+/* a download arrow into a tray, for the Android download buttons */
+export function DownloadIcon({ className = "h-5 w-5" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
+    </svg>
+  );
+}
+
+/* the customer buttons: the App Store, and the Android download page (until the app is on Google Play) */
 export function StoreActions() {
   return (
     <>
@@ -367,15 +377,16 @@ export function StoreActions() {
         <AppStoreIcon />
         Get it on the App Store
       </Button>
-      <Button href="#waitlist" tone="line">
-        Android? Join the waitlist
+      <Button href={ANDROID_PAGE} tone="line">
+        <DownloadIcon />
+        Get it for Android
       </Button>
     </>
   );
 }
-export const STORE_NOTE = "Free on iPhone now. Android is coming soon.";
+export const STORE_NOTE = "Free on iPhone and Android.";
 
-export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual }: { tone?: "yellow" | "green" | "ink"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: string; visual: ReactNode }) {
+export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual }: { tone?: "yellow" | "green" | "ink"; pill: string; title: ReactNode; lead: ReactNode; actions: ReactNode; note?: ReactNode; visual: ReactNode }) {
   const dark = tone !== "yellow";
   const bg = { yellow: "bg-yellow text-ink", green: "bg-green text-white", ink: "bg-ink text-white" }[tone];
   return (
@@ -386,7 +397,7 @@ export function Hero({ tone = "yellow", pill, title, lead, actions, note, visual
           <h1 className="text-[44px] font-extrabold leading-[48px] tracking-[-0.035em] md:text-[76px] md:leading-[80px]">{title}</h1>
           <p className={`max-w-[34ch] text-[18px] leading-7 md:text-[20px] md:leading-[31px] ${dark ? "text-white/85" : ""}`}>{lead}</p>
           <div className="flex flex-wrap gap-3">{actions}</div>
-          {note ? <p className={`text-[14px] ${dark ? "text-white/75" : "text-ink/70"}`}>{note}</p> : null}
+          {note ? <p className={`max-w-[56ch] text-[14px] leading-5 ${dark ? "text-white/75" : "text-ink/70"}`}>{note}</p> : null}
         </div>
         <div className="relative flex justify-center lg:col-span-6">{visual}</div>
       </div>

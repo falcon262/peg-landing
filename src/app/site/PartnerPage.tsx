@@ -1,3 +1,4 @@
+import { PARTNER_APP_STORE_URL } from "../../config";
 import { Link, usePageMeta } from "../../lib/routing";
 import { Button, Facts, Faq, H2, Hero, Phone, PhonePanel, Section, SectionHead, Split, SignupForm, Steps } from "./ui";
 
@@ -24,7 +25,13 @@ export default function PartnerPage() {
             Apply as a shop
           </Button>
         }
-        note="Shop applications are reviewed by Falcon Digital Solutions."
+        note={
+          <>
+            Shop applications are reviewed by Falcon Digital Solutions. Approved? Get Peg Partner on the{" "}
+            <a href={PARTNER_APP_STORE_URL} className="underline hover:text-white">App Store</a> or{" "}
+            <Link href="/android#partner" className="underline hover:text-white">for Android</Link>.
+          </>
+        }
         visual={
           <div className="flex items-end gap-4 pb-2">
             <Phone src="/assets/app/partner-dashboard.png" alt="The Peg Partner dashboard: pending, active and completed orders and earnings" />
