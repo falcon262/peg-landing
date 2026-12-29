@@ -53,7 +53,7 @@ No uppercase eyebrows. A short pill label ("Coming soon to Accra") is the only l
 - **FAQ:** an accordion grouped by topic.
 - **Waitlist band:** yellow, with the form on a white card: name, neighbourhood and email. It opens an email to Peg support.
 - **Footer:** ink. The logo, "Laundry? Sorted!" (the tagline, written exactly so), the page links, contact details, legal links, and "Operated by Falcon Digital Solutions".
-- **Android page (`/android`):** a page header band, one white card per app (icon, who it is for, one line, a download button in that app's colour, the version and size, and an App Store link), then the three install steps.
+- **Android page (`/android`):** a page header band, one white card per app (icon, who it is for, one line, a download button in that app's colour, the download size, and an App Store link), then the three install steps.
 - **Legal pages:** a page header band plus one 720px column of text.
 
 ## Motion
