@@ -9,6 +9,7 @@ const PATH_ALIASES: Record<string, string> = {
   "/about.html": "/about",
   "/contact.html": "/contact",
   "/fleet.html": "/fleet",
+  "/android": "/downloads",
   "/peg.html": "/",
   "/peg": "/",
   "/index.html": "/",

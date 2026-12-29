@@ -2,7 +2,7 @@ import { useEffect, type ComponentType } from "react";
 import FleetPage from "./fleet/FleetPage";
 import { ContactPage, DeleteAccountPage, DeleteDataPage, FaqPage, FeedbackPage, NotFoundPage, PrivacyPage, RefundsPage, TermsPage } from "./pages";
 import AboutPage from "./site/AboutPage";
-import AndroidPage from "./site/AndroidPage";
+import DownloadsPage from "./site/DownloadsPage";
 import HomePage from "./site/HomePage";
 import HowItWorksPage from "./site/HowItWorksPage";
 import { PageLayout } from "./site/Layout";
@@ -16,7 +16,7 @@ const ROUTES: Record<string, ComponentType> = {
   "/how-it-works": HowItWorksPage,
   "/partner": PartnerPage,
   "/riders": RidersPage,
-  "/android": AndroidPage,
+  "/downloads": DownloadsPage,
   "/about": AboutPage,
   "/faq": FaqPage,
   "/fleet": FleetPage,

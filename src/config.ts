@@ -17,13 +17,15 @@ export const PARTNER_APP = "Peg Partner";
 export const PARTNER_APP_STORE_URL = "https://apps.apple.com/gh/app/peg-partner/id6837696575";
 export const RIDER_APP_STORE_URL = "https://apps.apple.com/gh/app/peg-rider/id6837696987";
 
-/* Android, until the apps are on Google Play: each app is a download from this site. The files are Google Play's own
-   signed copies ("Signed, universal APK" in Play Console), kept in the Cloudflare R2 bucket peg-downloads and served
-   from download.justpegit.online. For a new version, upload it over the same file name and change version and size here (a record only; the page shows neither).
+/* The downloads page (/downloads; the old /android link redirects there): each app on the App Store, and for Android,
+   until the apps are on Google Play, a download from this site. The Android files are Google Play's own signed copies
+   ("Signed, universal APK" in Play Console), kept in the Cloudflare R2 bucket peg-downloads and served from
+   download.justpegit.online. For a new version, upload it over the same file name and change version and size here (a
+   record only; the page shows neither).
    Before uploading the bundle to Play, turn off Protected with Play > Automatic protection > Installer check for that
    app: with it on, Play adds a check that tells anyone who installed from this site to get the app from Google Play. */
-export const ANDROID_PAGE = "/android";
-export const ANDROID_APPS = [
+export const DOWNLOADS_PAGE = "/downloads";
+export const PEG_APPS = [
   {
     id: "laundry",
     name: "Peg Laundry",

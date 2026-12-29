@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { ANDROID_PAGE, CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
+import { DOWNLOADS_PAGE, CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
 import { Link } from "../../lib/routing";
 
 /* Shared parts of the Peg site (DESIGN.md). Every page is built from these. */
@@ -360,16 +360,22 @@ export function AppStoreIcon({ className = "h-6 w-6" }: { className?: string }) 
   );
 }
 
-/* a download arrow into a tray, for the Android download buttons */
-export function DownloadIcon({ className = "h-5 w-5" }: { className?: string }) {
+/* the Android robot's head, for the Android buttons. The robot is Google's, shared under Creative Commons 3.0
+   Attribution: the downloads page carries the credit line. */
+export function AndroidIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" />
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true">
+      <path
+        fill="#3ddc84"
+        fillRule="evenodd"
+        d="M2.6 18.6a9.4 9.4 0 0 1 18.8 0zM7.45 14.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0zM14.25 14.9a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0-2.3 0z"
+      />
+      <path d="M7.9 11.2 5.9 7.6M16.1 11.2l2-3.6" stroke="#3ddc84" strokeWidth="1.6" strokeLinecap="round" />
     </svg>
   );
 }
 
-/* the customer buttons: the App Store, and the Android download page (until the app is on Google Play) */
+/* the customer buttons: the App Store, and the downloads page for Android (until the app is on Google Play) */
 export function StoreActions() {
   return (
     <>
@@ -377,8 +383,8 @@ export function StoreActions() {
         <AppStoreIcon />
         Get it on the App Store
       </Button>
-      <Button href={ANDROID_PAGE} tone="line">
-        <DownloadIcon />
+      <Button href={DOWNLOADS_PAGE} tone="line">
+        <AndroidIcon />
         Get it for Android
       </Button>
     </>

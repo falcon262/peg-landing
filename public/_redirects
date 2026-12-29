@@ -8,4 +8,5 @@ https://www.justpegit.online/*  https://justpegit.online/:splat  301
 /contact.html    /contact    301
 /fleet.html      /fleet      301
 /peg.html        /           301
+/android         /downloads  301
 /*               /index.html 200
