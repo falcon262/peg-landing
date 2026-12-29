@@ -360,13 +360,20 @@ export function AppStoreIcon({ className = "h-6 w-6" }: { className?: string }) 
   );
 }
 
-/* a phone with an arrow down into it: Peg's own mark for the Android download buttons (until the apps are on Google
-   Play). It takes the button's text colour. */
-export function PhoneDownloadIcon({ className = "h-6 w-6" }: { className?: string }) {
+/* Peg's own little robot, for the Android buttons (until the apps are on Google Play): a rounded-square head with one
+   antenna, side bolts and a smile, in Peg yellow with an ink outline so it shows on ink, green, yellow and white.
+   It is not Google's Android robot. */
+export function RobotIcon({ className = "h-6 w-6" }: { className?: string }) {
   return (
-    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round">
-      <rect x="6" y="2.75" width="12" height="18.5" rx="3" />
-      <path d="M12 7.25v7.5M8.9 11.65l3.1 3.1 3.1-3.1" />
+    <svg viewBox="0 0 24 24" className={`shrink-0 ${className}`} aria-hidden="true" stroke="#131313" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M12 6.4V4" fill="none" />
+      <circle cx="12" cy="2.9" r="1.45" fill="#f2cc44" />
+      <rect x="2.4" y="11" width="2.6" height="5" rx="1.1" fill="#f2cc44" />
+      <rect x="19" y="11" width="2.6" height="5" rx="1.1" fill="#f2cc44" />
+      <rect x="4.6" y="6.4" width="14.8" height="14.4" rx="4.6" fill="#f2cc44" />
+      <circle cx="9.3" cy="12.4" r="1.45" fill="#131313" stroke="none" />
+      <circle cx="14.7" cy="12.4" r="1.45" fill="#131313" stroke="none" />
+      <path d="M9.4 16.3q2.6 1.9 5.2 0" fill="none" />
     </svg>
   );
 }
@@ -380,7 +387,7 @@ export function StoreActions() {
         Get it on the App Store
       </Button>
       <Button href={DOWNLOADS_PAGE} tone="line">
-        <PhoneDownloadIcon />
+        <RobotIcon />
         Get it for Android
       </Button>
     </>

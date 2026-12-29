@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { APP_STORE_URL, PEG_APPS } from "../../config";
 import { usePageMeta } from "../../lib/routing";
-import { AppStoreIcon, PhoneDownloadIcon, Button, Hero, Section, SectionHead, Steps } from "./ui";
+import { AppStoreIcon, RobotIcon, Button, Hero, Section, SectionHead, Steps } from "./ui";
 
 const laundry = PEG_APPS[0];
 
@@ -22,7 +22,7 @@ export default function DownloadsPage() {
         actions={
           <>
             <Button href={laundry.apk}>
-              <PhoneDownloadIcon />
+              <RobotIcon />
               Download for Android
             </Button>
             <Button href={APP_STORE_URL} tone="line">
@@ -53,7 +53,7 @@ export default function DownloadsPage() {
               <p className="mt-2 text-[15px] leading-6 text-grey">{app.what}</p>
               <div className="mt-auto flex flex-col items-stretch gap-3 pt-7 sm:items-start">
                 <Button href={app.apk} tone={app.tone}>
-                  <PhoneDownloadIcon />
+                  <RobotIcon />
                   Download for Android
                 </Button>
                 <Button href={app.ios} tone="line">
@@ -96,7 +96,7 @@ function Devices() {
       <div className="relative z-0 -mr-8 mb-10 sm:-mr-10 sm:mb-14">
         <AndroidPhone src="/assets/app/android-rider-welcome.png" alt="Peg Rider on an Android phone: Ride with Peg. Get paid every trip." />
         <PlatformTag className="-left-3 top-10 sm:-left-6">
-          <PhoneDownloadIcon className="h-5 w-5 text-green" />
+          <RobotIcon className="h-5 w-5" />
           Android
         </PlatformTag>
       </div>
