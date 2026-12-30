@@ -45,7 +45,7 @@ No uppercase eyebrows. A short pill label ("Coming soon to Accra") is the only l
 ## Components
 
 - **Header:** the Peg logo; How it works, Peg Partner, FAQ, About and The Peg trike; and "Get the app" (ink, to `/downloads`). On the partner page the button is "Apply as a shop" (green). On phones a menu button opens a sheet.
-- **Hero:** a yellow band (green on Partner). It has a pill label, the h1, a lead, one primary button and a short note on the left, and on the right a phone with a real app screen plus one floating card. On Home and How it works the button is "Get it on your phone" (to `/downloads`), and on Home, How it works, Partner, Riders and Downloads a photo fills the right of the band and fades into its colour.
+- **Hero:** a yellow band (green on Partner). It has a pill label, the h1, a lead, one primary button and a short note on the left, and on the right a phone with a real app screen plus one floating card. On Home, How it works and About the button is "Get it on your phone" (to `/downloads`), and on Home, How it works, Partner, Riders and Downloads a photo fills the right of the band and fades into its colour.
 - **Route card:** a small map where the rider travels the route and settles at the door. This is Peg's signature motion; it holds at the end for reduced motion.
 - **Step cards:** five numbered steps (customers) or three (partners), each with a title and one line.
 - **Feature split:** text and facts on one side, and a phone on a cream (or mint) panel on the other.
