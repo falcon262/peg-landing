@@ -12,7 +12,7 @@ One system for every page of justpegit.online: the customer pages, Peg Partner, 
 
 | Token | Hex | Use |
 | --- | --- | --- |
-| `yellow` | `#F2CC44` | Customer heroes, the waitlist band, the in-app "Peg it!" |
+| `yellow` | `#F2CC44` | Customer heroes, the in-app "Peg it!" |
 | `cream` | `#FBF1CC` | Panels behind phones and tinted cards |
 | `ink` | `#131313` | Text, the primary button, the footer |
 | `page` | `#F8F8F8` | Page ground |
@@ -44,14 +44,13 @@ No uppercase eyebrows. A short pill label ("Coming soon to Accra") is the only l
 
 ## Components
 
-- **Header:** the Peg logo; How it works, Peg Partner, FAQ, About and The Peg trike; and "Join the waitlist" (ink). On the partner page the button is "Apply as a shop" (green). On phones a menu button opens a sheet.
-- **Hero:** a yellow band (green on Partner). It has a pill label, the h1, a lead, one primary button and the coming-soon line on the left, and on the right a phone with a real app screen plus one floating card.
+- **Header:** the Peg logo; How it works, Peg Partner, FAQ, About and The Peg trike; and "Get the app" (ink, to `/downloads`). On the partner page the button is "Apply as a shop" (green). On phones a menu button opens a sheet.
+- **Hero:** a yellow band (green on Partner). It has a pill label, the h1, a lead, one primary button and a short note on the left, and on the right a phone with a real app screen plus one floating card. On Home and How it works the button is "Get it on your phone" (to `/downloads`), and on Home, How it works, Partner, Riders and Downloads a photo fills the right of the band and fades into its colour.
 - **Route card:** a small map where the rider travels the route and settles at the door. This is Peg's signature motion; it holds at the end for reduced motion.
 - **Step cards:** five numbered steps (customers) or three (partners), each with a title and one line.
 - **Feature split:** text and facts on one side, and a phone on a cream (or mint) panel on the other.
 - **Service cards:** Wash & Fold, Dry Clean, Iron Only and Bedding, with Peg's own icons.
 - **FAQ:** an accordion grouped by topic.
-- **Waitlist band:** yellow, with the form on a white card: name, neighbourhood and email. It opens an email to Peg support.
 - **Footer:** ink. The logo, "Laundry? Sorted!" (the tagline, written exactly so), the page links, contact details, legal links, and "Operated by Falcon Digital Solutions".
 - **Downloads page (`/downloads`):** a yellow hero whose right side is a photo fading into the yellow, with an Android phone behind an iPhone, each showing a real Peg screen and tagged with its platform; the hero's two buttons get Peg Laundry. Then one white card per app (icon, who it is for, one line, a Download for Android button with Peg's robot in that app's colour, and a Get it on the App Store button), then the three Android install steps (`#install`) and the trademark notes. Buttons for Android carry Peg's own robot (`RobotIcon`: rounded-square head, one antenna, side bolts, a smile, yellow with an ink outline), not a plain download arrow and not Google's Android robot.
 - **Legal pages:** a page header band plus one 720px column of text.

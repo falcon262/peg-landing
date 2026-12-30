@@ -39,7 +39,7 @@ export default function Root() {
   }, []);
 
   return (
-    <PageLayout path={path} cta={path === "/partner" ? "apply" : path === "/riders" ? "ride" : "waitlist"}>
+    <PageLayout path={path} cta={path === "/partner" ? "apply" : path === "/riders" ? "ride" : "app"}>
       <Page />
     </PageLayout>
   );

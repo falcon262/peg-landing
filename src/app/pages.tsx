@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { CONTACT_EMAIL, CONTACT_LOCATION, CONTACT_PHONE, CUSTOMER_APP, OPERATOR_NAME, PARTNER_APP } from "../config";
 import { Link, usePageMeta } from "../lib/routing";
-import { Faq, LegalArticle, PageHeader, WaitlistBand, wrap } from "./site/ui";
+import { Faq, LegalArticle, PageHeader, wrap } from "./site/ui";
 
 function P({ children }: { children: ReactNode }) {
   return <p className="mb-5 text-[17px] leading-7 text-[#3a3a3a]">{children}</p>;
@@ -141,7 +141,6 @@ export function FaqPage() {
           </section>
         ))}
       </div>
-      <WaitlistBand />
     </>
   );
 }
