@@ -1,5 +1,5 @@
 import { useId, useState, type FormEvent, type ReactNode } from "react";
-import { DOWNLOADS_PAGE, CONTACT_EMAIL, SIGNUP_URL, APP_STORE_URL } from "../../config";
+import { CONTACT_EMAIL, SIGNUP_URL } from "../../config";
 import { Link } from "../../lib/routing";
 
 /* Shared parts of the Peg site (DESIGN.md). Every page is built from these. */
@@ -341,21 +341,6 @@ export function RobotIcon({ className = "h-6 w-6" }: { className?: string }) {
   );
 }
 
-/* the customer buttons: the App Store, and the downloads page for Android (until the app is on Google Play) */
-export function StoreActions() {
-  return (
-    <>
-      <Button href={APP_STORE_URL}>
-        <AppStoreIcon />
-        Get it on the App Store
-      </Button>
-      <Button href={DOWNLOADS_PAGE} tone="line">
-        <RobotIcon />
-        Get it for Android
-      </Button>
-    </>
-  );
-}
 export const STORE_NOTE = "Free on iPhone and Android.";
 
 /* A hero photo: two JPEGs, `${src}-1800.jpg` and `${src}-900.jpg`. On a wide screen it fills the right of the band and
