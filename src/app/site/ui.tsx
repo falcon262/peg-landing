@@ -178,7 +178,7 @@ export type SignupField = {
   /* show this field only when another choice field has this value */
   showIf?: [string, string];
 };
-export function SignupForm({ sheet, fields, subject, button, tone, note, done }: { sheet: "Riders" | "Partners" | "Waitlist"; fields: SignupField[]; subject: string; button: string; tone: "ink" | "green" | "yellow"; note: ReactNode; done: string }) {
+export function SignupForm({ sheet, fields, subject, button, tone, note, done }: { sheet: "Riders" | "Partners"; fields: SignupField[]; subject: string; button: string; tone: "ink" | "green" | "yellow"; note: ReactNode; done: string }) {
   const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [choices, setChoices] = useState<Record<string, string>>({});
   const [state, setState] = useState<"idle" | "sending" | "done" | "mail" | "failed">("idle");
@@ -302,43 +302,6 @@ export function SignupForm({ sheet, fields, subject, button, tone, note, done }:
             : note}
       </p>
     </form>
-  );
-}
-
-export function WaitlistBand() {
-  return (
-    <section id="waitlist" aria-labelledby="waitlist-h" className="bg-yellow py-16 md:py-24">
-      <div className={`${wrap} grid items-center gap-10 lg:grid-cols-12`}>
-        <div className="flex flex-col items-start gap-5 lg:col-span-5">
-          <Pill>On iPhone and Android</Pill>
-          <h2 id="waitlist-h" className="text-[34px] font-extrabold leading-[40px] tracking-[-0.03em] md:text-[52px] md:leading-[56px]">
-            Your next laundry day? Peg it!
-          </h2>
-          <p className="text-[18px] leading-7">
-            Peg Laundry is on the App Store, and Android phones can download it from this site. Waiting for Google Play? Join the list and we email you when it is there.
-          </p>
-          <div className="flex flex-wrap gap-3">
-            <StoreActions />
-          </div>
-        </div>
-        <div className="rounded-3xl bg-white p-6 shadow-[0_30px_60px_-34px_rgba(0,0,0,0.4)] md:p-8 lg:col-span-6 lg:col-start-7">
-          <SignupForm
-            sheet="Waitlist"
-            subject="Peg waitlist"
-            button="Join the list"
-            tone="ink"
-            note={<>We write once, when Peg is on Google Play. See our <Link href="/privacy" className="underline">privacy policy</Link>.</>}
-            done="We'll email you when Peg is on Google Play."
-            fields={[
-              { name: "name", label: "Name", autoComplete: "name", error: "Write your name." },
-              { name: "neighbourhood", label: "Neighbourhood", autoComplete: "address-level3", error: "Write the part of Accra you live in." },
-              { name: "email", label: "Email", type: "email", autoComplete: "email", error: "Write an email address, like name@example.com.", wide: true },
-              { name: "phone", label: "Your phone", type: "choice", options: ["Android", "iPhone"], error: "Choose your phone." },
-            ]}
-          />
-        </div>
-      </div>
-    </section>
   );
 }
 

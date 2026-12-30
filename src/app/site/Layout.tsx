@@ -14,7 +14,7 @@ const NAV: [string, string][] = [
   ["/fleet", "The Peg trike"],
 ];
 
-type Cta = "waitlist" | "apply" | "ride";
+type Cta = "app" | "apply" | "ride";
 
 function Header({ path, cta }: { path: string; cta: Cta }) {
   const [open, setOpen] = useState(false);
@@ -143,7 +143,7 @@ function Footer() {
   );
 }
 
-export function PageLayout({ path, cta = "waitlist", children }: { path: string; cta?: Cta; children: ReactNode }) {
+export function PageLayout({ path, cta = "app", children }: { path: string; cta?: Cta; children: ReactNode }) {
   return (
     <div className="min-h-screen bg-page text-ink">
       <a href="#main" className="absolute -top-20 left-4 z-[60] rounded-xl bg-yellow px-4 py-2 font-bold focus:top-3">

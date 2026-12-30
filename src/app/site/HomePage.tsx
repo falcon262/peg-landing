@@ -1,5 +1,6 @@
+import { DOWNLOADS_PAGE } from "../../config";
 import { usePageMeta } from "../../lib/routing";
-import { Button, Facts, Faq, H2, Hero, STORE_NOTE, StoreActions, Phone, PhonePanel, RouteCard, Section, SectionHead, Split, Steps, TextLink, WaitlistBand, wrap } from "./ui";
+import { Button, Facts, Faq, H2, Hero, STORE_NOTE, Phone, PhonePanel, RouteCard, Section, SectionHead, Split, Steps, TextLink, wrap } from "./ui";
 
 export const STEPS: [string, string][] = [
   ["Choose your shop", "Book a vetted laundry shop near you. Only shops that serve your area appear."],
@@ -33,12 +34,12 @@ export default function HomePage() {
         pill="Now on iPhone and Android"
         title="Laundry? Sorted!"
         lead="Book a nearby laundry shop. A Peg rider collects your clothes and you pay seamlessly after the shop reviews your clothes."
-        actions={<StoreActions />}
+        actions={<Button href={DOWNLOADS_PAGE}>Get it on your phone</Button>}
         note={STORE_NOTE}
+        photo={{ src: "/assets/photos/hero-home", position: "30% 50%", phonePosition: "55% 50%", align: "start" }}
         visual={
-          <div className="relative flex items-end gap-4 pb-6">
+          <div className="relative flex items-end pb-6">
             <Phone src="/assets/app/feed.png" alt="The Peg app home screen, with vetted laundry shops near you" />
-            <Phone src="/assets/app/tracking.png" alt="A Peg order tracked from pickup to the weigh-in" className="mb-10 hidden sm:block" />
             <div className="absolute -left-11 bottom-0 sm:-left-6 lg:-left-16">
               <RouteCard />
             </div>
@@ -152,14 +153,12 @@ export default function HomePage() {
                 ["When do I pay?", "After the shop reviews your clothes and confirms the total. Peg then shows the fee, and you pay it in the app through Paystack with Mobile Money or card."],
                 ["Do I need to know the weight?", "No. The shop reviews your clothes at intake, weighing anything priced by weight, and confirms the total before you pay."],
                 ["Who collects my laundry?", "A Peg rider. The app shows your rider and where they are, and you give them a 4-digit code when your clothes come back."],
-                ["Where can I download Peg?", "Peg Laundry is on the App Store for iPhone. On Android, download it from justpegit.online/downloads while it comes to Google Play. Join the list below and we email you when it is there."],
+                ["Where can I download Peg?", "Peg Laundry is on the App Store for iPhone. On Android, download it from justpegit.online/downloads while it comes to Google Play."],
               ]}
             />
           </div>
         </div>
       </Section>
-
-      <WaitlistBand />
     </>
   );
 }

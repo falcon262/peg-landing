@@ -1,6 +1,6 @@
 import { CONTACT_EMAIL } from "../../config";
 import { usePageMeta } from "../../lib/routing";
-import { Button, STORE_NOTE, StoreActions, Facts, H2, Hero, Section, SectionHead, Split, WaitlistBand } from "./ui";
+import { Button, STORE_NOTE, StoreActions, Facts, H2, Hero, Section, SectionHead, Split } from "./ui";
 
 export default function AboutPage() {
   usePageMeta("About Peg | Laundry pickup in Accra", "Peg is a laundry pickup app for Accra, operated by Falcon Digital Solutions: one place for customers, neighbourhood laundry shops and Peg riders.");
@@ -61,8 +61,6 @@ export default function AboutPage() {
           </div>
         </Split>
       </Section>
-
-      <WaitlistBand />
     </>
   );
 }

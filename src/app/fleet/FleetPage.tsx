@@ -1,6 +1,6 @@
 import { lazy, Suspense } from "react";
 import { usePageMeta } from "../../lib/routing";
-import { PageHeader, WaitlistBand } from "../site/ui";
+import { PageHeader } from "../site/ui";
 
 // three.js is only downloaded when someone opens this page.
 const FleetViewer = lazy(() => import("./FleetViewer"));
@@ -60,7 +60,6 @@ export default function FleetPage() {
           ))}
         </div>
       </section>
-      <WaitlistBand />
     </>
   );
 }
